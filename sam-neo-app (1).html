@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work with Sam Neo</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080B12;--surface:#0F1320;--surface2:#161C2D;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --text:#F0F2F8;--muted:rgba(240,242,248,0.45);--faint:rgba(240,242,248,0.18);
+  --seed:#3B82F6;--seed-b:rgba(59,130,246,0.3);
+  --pbl:#A855F7;--pbl-b:rgba(168,85,247,0.3);
+  --kodee:#10B981;--kodee-b:rgba(16,185,129,0.3);
+  --brand:#F59E0B;--brand-b:rgba(245,158,11,0.3);
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'Sora',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);background:var(--bg);color:var(--text);
+  min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 20px;
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 55% 45% at 15% 15%,rgba(59,130,246,0.08) 0%,transparent 65%),
+    radial-gradient(ellipse 45% 45% at 85% 85%,rgba(168,85,247,0.07) 0%,transparent 65%),
+    radial-gradient(ellipse 35% 35% at 50% 55%,rgba(16,185,129,0.04) 0%,transparent 65%);
+}
+.wrap{width:100%;max-width:620px;position:relative;z-index:1}
+
+.screen{animation:up 0.45s cubic-bezier(0.22,1,0.36,1) both}
+.hidden{display:none!important}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* Header */
+.header{text-align:center;margin-bottom:36px}
+.av-row{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:18px}
+.av{width:46px;height:46px;border-radius:50%;background:var(--surface2);border:1.5px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:var(--muted)}
+.av-name{font-size:13px;color:var(--muted);font-weight:400}
+.av-name strong{color:var(--text);font-weight:500}
+.header h1{font-family:var(--serif);font-size:clamp(28px,5.5vw,44px);font-weight:400;line-height:1.15;margin-bottom:10px}
+.header h1 em{font-style:italic;color:var(--faint)}
+.header p{font-size:14px;color:var(--muted);font-weight:300;line-height:1.7;max-width:380px;margin:0 auto}
+
+/* Logos */
+.logos{
+  display:flex;align-items:center;justify-content:center;gap:18px;
+  margin-bottom:36px;padding:14px 22px;
+  background:var(--surface);border:0.5px solid var(--border);border-radius:12px;
+}
+.litem{display:flex;align-items:center;justify-content:center;height:26px;opacity:0.5;transition:opacity 0.2s}
+.litem:hover{opacity:0.85}
+.litem img{height:100%;width:auto;object-fit:contain;filter:brightness(0) invert(1)}
+.ldiv{width:1px;height:18px;background:var(--border2)}
+.pbl-mark{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:0.12em;color:var(--text);text-transform:uppercase}
+
+/* Progress */
+.prog{display:flex;gap:5px;margin-bottom:26px}
+.pdot{height:2px;flex:1;background:rgba(255,255,255,0.08);border-radius:2px;transition:background 0.4s}
+.pdot.active{background:rgba(255,255,255,0.5)}
+.pdot.done{background:rgba(255,255,255,0.2)}
+
+/* Question */
+.qlbl{font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--faint);font-weight:500;margin-bottom:10px}
+.qtxt{font-family:var(--serif);font-size:clamp(20px,3.8vw,28px);font-weight:400;line-height:1.25;margin-bottom:26px}
+
+/* Options */
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{
+  display:flex;align-items:center;gap:14px;padding:15px 17px;
+  background:var(--surface);border:0.5px solid var(--border2);border-radius:12px;
+  cursor:pointer;transition:all 0.2s;text-align:left;color:var(--text);font-family:var(--sans);width:100%;
+}
+.opt:hover{background:var(--surface2);border-color:rgba(255,255,255,0.22);transform:translateX(3px)}
+.oic{width:37px;height:37px;border-radius:9px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;border:0.5px solid var(--border)}
+.ob{flex:1}
+.ot{font-size:14px;font-weight:500;color:var(--text);margin-bottom:2px}
+.os{font-size:12px;color:var(--muted);font-weight:300;line-height:1.5}
+.oa{font-size:14px;color:var(--faint);transition:all 0.2s;flex-shrink:0}
+.opt:hover .oa{color:rgba(255,255,255,0.5);transform:translateX(2px)}
+
+/* Result */
+.rcard{
+  border-radius:20px;padding:34px 30px;border:1px solid;position:relative;overflow:hidden;
+  animation:up 0.5s cubic-bezier(0.22,1,0.36,1) both;
+}
+.rcard::before{content:'';position:absolute;top:-70px;right:-70px;width:200px;height:200px;border-radius:50%;opacity:0.4;pointer-events:none}
+.rcard.seed{background:linear-gradient(135deg,#0A1628,#0D1F3C);border-color:var(--seed-b)}
+.rcard.seed::before{background:radial-gradient(circle,rgba(59,130,246,0.3),transparent 70%)}
+.rcard.pbl{background:linear-gradient(135deg,#120A1E,#1C1030);border-color:var(--pbl-b)}
+.rcard.pbl::before{background:radial-gradient(circle,rgba(168,85,247,0.3),transparent 70%)}
+.rcard.kodee{background:linear-gradient(135deg,#0A1810,#0D2218);border-color:var(--kodee-b)}
+.rcard.kodee::before{background:radial-gradient(circle,rgba(16,185,129,0.3),transparent 70%)}
+.rcard.brand{background:linear-gradient(135deg,#1A1205,#241A08);border-color:var(--brand-b)}
+.rcard.brand::before{background:radial-gradient(circle,rgba(245,158,11,0.3),transparent 70%)}
+
+.rbadge{display:inline-flex;align-items:center;gap:7px;font-size:10px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;padding:5px 13px;border-radius:20px;border:1px solid;margin-bottom:20px}
+.seed .rbadge{background:rgba(59,130,246,0.12);border-color:var(--seed-b);color:#93C5FD}
+.pbl .rbadge{background:rgba(168,85,247,0.12);border-color:var(--pbl-b);color:#D8B4FE}
+.kodee .rbadge{background:rgba(16,185,129,0.12);border-color:var(--kodee-b);color:#6EE7B7}
+.brand .rbadge{background:rgba(245,158,11,0.12);border-color:var(--brand-b);color:#FCD34D}
+
+.rtitle{font-family:var(--serif);font-size:clamp(21px,4.5vw,31px);font-weight:400;line-height:1.2;color:#fff;margin-bottom:11px}
+.rsub{font-size:14px;color:rgba(255,255,255,0.5);line-height:1.75;font-weight:300;margin-bottom:24px;max-width:480px}
+
+.svcs{display:flex;flex-direction:column;gap:1px;margin-bottom:26px;border-radius:10px;overflow:hidden;border:1px solid}
+.seed .svcs{border-color:var(--seed-b)}
+.pbl .svcs{border-color:var(--pbl-b)}
+.kodee .svcs{border-color:var(--kodee-b)}
+.brand .svcs{border-color:var(--brand-b)}
+
+.svc{display:flex;align-items:flex-start;gap:12px;padding:13px 15px;background:rgba(255,255,255,0.03)}
+.svc+.svc{border-top:1px solid rgba(255,255,255,0.05)}
+.sdot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:7px}
+.seed .sdot{background:var(--seed)}
+.pbl .sdot{background:var(--pbl)}
+.kodee .sdot{background:var(--kodee)}
+.brand .sdot{background:var(--brand)}
+.slbl{font-size:10px;font-weight:600;letter-spacing:0.09em;text-transform:uppercase;margin-bottom:2px}
+.seed .slbl{color:#93C5FD}
+.pbl .slbl{color:#D8B4FE}
+.kodee .slbl{color:#6EE7B7}
+.brand .slbl{color:#FCD34D}
+.sdesc{font-size:12px;color:rgba(255,255,255,0.48);font-weight:300;line-height:1.55}
+
+.ctarow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
+.ctap{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:9px;font-size:13px;font-weight:500;font-family:var(--sans);cursor:pointer;text-decoration:none;border:none;transition:all 0.2s;color:#fff}
+.seed .ctap{background:var(--seed)}
+.pbl .ctap{background:var(--pbl)}
+.kodee .ctap{background:var(--kodee)}
+.brand .ctap{background:var(--brand);color:#1A1205}
+.ctap:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.ctag{font-size:12px;color:rgba(255,255,255,0.32);font-weight:400;background:none;border:none;font-family:var(--sans);cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0;transition:color 0.2s}
+.ctag:hover{color:rgba(255,255,255,0.55)}
+
+.snote{display:flex;align-items:flex-start;gap:11px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.07)}
+.sav{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:rgba(255,255,255,0.45);flex-shrink:0}
+.sntxt{font-size:12px;color:rgba(255,255,255,0.36);line-height:1.65;font-weight:300;font-style:italic}
+
+.restart-row{text-align:center;margin-top:16px;animation:up 0.5s 0.15s cubic-bezier(0.22,1,0.36,1) both}
+.rbtn{background:none;border:0.5px solid var(--border2);color:var(--faint);font-family:var(--sans);font-size:11px;padding:7px 16px;border-radius:20px;cursor:pointer;letter-spacing:0.05em;transition:all 0.2s}
+.rbtn:hover{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="header screen" id="hdr">
+  <div class="av-row">
+    <div class="av">SN</div>
+    <div class="av-name"><strong>Sam Neo</strong> · Singapore</div>
+  </div>
+  <h1>How can I help <em>you</em><br>grow?</h1>
+  <p>2 quick questions. Then I'll show you exactly where to go — no guesswork.</p>
+</div>
+
+<div class="logos screen" id="lgr">
+  <div class="litem">
+    <img src="https://static.wixstatic.com/media/325799_552dbc7b007444379d75f1ecbdac548c~mv2.png" alt="SEED Academy" onerror="this.outerHTML='<span class=\'pbl-mark\' style=\'font-size:11px;letter-spacing:0.06em;\'>SEED ACADEMY</span>'">
+  </div>
+  <div class="ldiv"></div>
+  <div class="litem"><span class="pbl-mark">Personal Brand Lab</span></div>
+  <div class="ldiv"></div>
+  <div class="litem">
+    <img src="https://static.wixstatic.com/media/325799_869556418a3c4436bbbb9fcad86ac3ad~mv2.png" alt="Kodee" onerror="this.outerHTML='<span class=\'pbl-mark\'>KODEE</span>'">
+  </div>
+</div>
+
+<div class="prog screen" id="pbr">
+  <div class="pdot active" id="d0"></div>
+  <div class="pdot" id="d1"></div>
+</div>
+
+<!-- Q1 -->
+<div class="screen" id="q0">
+  <div class="qlbl">Step 1 of 2</div>
+  <div class="qtxt">Which best describes where you're coming from?</div>
+  <div class="opts">
+    <button class="opt" onclick="pick(0,'org')">
+      <div class="oic">🏢</div>
+      <div class="ob"><div class="ot">I lead a team or organisation</div><div class="os">HR leader, L&D head, or executive looking to build real capability in your people</div></div>
+      <div class="oa">›</div>
+    </button>
+    <button class="opt" onclick="pick(0,'ent')">
+      <div class="oic">🧲</div>
+      <div class="ob"><div class="ot">I run a service-based business</div><div class="os">Coach, consultant, freelancer or agency owner wanting to attract more of the right clients</div></div>
+      <div class="oa">›</div>
+    </button>
+    <button class="opt" onclick="pick(0,'fnd')">
+      <div class="oic">🛠️</div>
+      <div class="ob"><div class="ot">I have a business problem AI could solve</div><div class="os">Non-tech business owner with a specific workflow or idea that needs a custom AI-built tool</div></div>
+      <div class="oa">›</div>
+    </button>
+    <button class="opt" onclick="pick(0,'brd')">
+      <div class="oic">📡</div>
+      <div class="ob"><div class="ot">I represent a brand seeking a partnership</div><div class="os">Looking for a credible HR or B2B influencer for campaigns, events, or ambassador programmes</div></div>
+      <div class="oa">›</div>
+    </button>
+  </div>
+</div>
+
+<!-- Q2 -->
+<div class="screen hidden" id="q1">
+  <div class="qlbl">Step 2 of 2</div>
+  <div class="qtxt" id="q1t"></div>
+  <div class="opts" id="q1o"></div>
+</div>
+
+<!-- Result -->
+<div id="rw" class="hidden">
+  <div class="rcard" id="rc">
+    <div class="rbadge" id="rb"></div>
+    <div class="rtitle" id="rt"></div>
+    <div class="rsub" id="rs"></div>
+    <div class="svcs" id="rv"></div>
+    <div class="ctarow">
+      <a class="ctap" id="rca" href="#" target="_blank"></a>
+      <button class="ctag" onclick="restart()">Not quite right? Start over</button>
+    </div>
+    <div class="snote">
+      <div class="sav">SN</div>
+      <div class="sntxt" id="rn"></div>
+    </div>
+  </div>
+  <div class="restart-row"><button class="rbtn" onclick="restart()">↩ Start over</button></div>
+</div>
+
+</div>
+<script>
+const A={};
+
+const Q2={
+  org:{q:"What's your most pressing people challenge?",opts:[
+    {v:'gaps',i:'📉',t:'Closing real skills gaps in the team',s:'Leadership, communication, strategy — the capabilities the business needs but doesn\'t yet have'},
+    {v:'leaders',i:'🧭',t:'Developing stronger managers and leaders',s:'Managers who struggle to lead, retain, or carry culture forward'},
+    {v:'custom',i:'📐',t:'We need a bespoke programme, not off-the-shelf',s:'Generic training doesn\'t fit our context — we need something designed for us'},
+  ]},
+  ent:{q:"What's holding your brand back right now?",opts:[
+    {v:'visible',i:'👻',t:'I\'m great at what I do but no one knows it',s:'Not getting found, followed, or receiving inbound enquiries from the right people'},
+    {v:'convert',i:'💸',t:'I post content but it doesn\'t convert',s:'Presence exists but the right clients aren\'t reaching out or buying from it'},
+    {v:'system',i:'⚙️',t:'I need a system, not just more advice',s:'Want content built for me, or AI set up to write in my voice automatically'},
+  ]},
+  fnd:{q:"What does the problem or idea look like?",opts:[
+    {v:'automate',i:'🔁',t:'I do something manually that should be automated',s:'A repetitive process eating time — it needs a tool, not more headcount'},
+    {v:'build',i:'🧪',t:'I have a specific tool or product in mind',s:'A clear problem to solve for customers or my team — I just need it built fast'},
+    {v:'learn',i:'🧠',t:'I want to learn to build these tools myself',s:'Understand AI coding well enough to create, own and iterate my own tools'},
+  ]},
+  brd:{q:"What kind of partnership are you exploring?",opts:[
+    {v:'campaign',i:'📢',t:'Sponsored content or product campaign',s:'LinkedIn posts, video, branded content — reaching HR leaders and B2B decision-makers'},
+    {v:'speak',i:'🎤',t:'Keynote speaker or panelist',s:'HR conference, leadership summit, company town hall or industry event'},
+    {v:'longterm',i:'🤝',t:'Long-term brand ambassador or advisor',s:'Sustained presence and credibility-building with business professionals across Asia'},
+  ]}
+};
+
+const RES={
+  org:{c:'seed',b:'🎓 SEED Academy',
+    t:'Your people are your biggest competitive advantage.',
+    s:'SEED Academy designs training and leadership programmes built around your actual business context — not templates. Expert-led, Asia-centric, and designed so learning translates into real behaviour change.',
+    svcs:[
+      {l:'Training Programme Design',d:'Bespoke capability programmes built around your gaps, industry, and how your people actually work — not copied from a global playbook.'},
+      {l:'Leadership & Executive Coaching',d:'1:1 coaching and advisory for managers and senior leaders who need to perform, decide, and lead with more clarity and impact.'},
+      {l:'Workshops, Masterclasses & Keynotes',d:'Expert-led sessions that shift skills and mindset fast — from half-day workshops to full conference keynotes across APAC.'},
+    ],
+    cta:'Talk to Sam about your team',href:'https://www.seedacademysoa.com/contact-us',
+    n:'I\'ve built and delivered learning programmes across APAC for companies from high-growth SMEs to regional MNCs. If your training spend isn\'t changing behaviour, the design is wrong. Let\'s fix that.'
+  },
+  ent:{c:'pbl',b:'🧲 Personal Brand Lab',
+    t:'Your brand should be your best salesperson — working 24/7.',
+    s:'PBL uses the Connect to Commercialise framework to position you so clearly that the right clients find you, trust you, and reach out first — without you chasing or burning out on content.',
+    svcs:[
+      {l:'1:1 Mentoring with Sam',d:'Personal brand strategy sessions directly with Sam. Ideal if you want hands-on clarity on your niche, positioning, message, and content direction.'},
+      {l:'Done For You (DFY)',d:'Sam\'s team builds your brand presence for you — profile optimisation, content creation, full positioning strategy — so you focus on delivering, not marketing.'},
+      {l:'AI Setup',d:'We train AI on your voice, frameworks and style so it can write content the way you do. Your brand at scale — without losing the authenticity that makes people choose you.'},
+    ],
+    cta:'Book a brand clarity call',href:'https://www.linkedin.com/in/samneo/',
+    n:'I\'ve helped service-based entrepreneurs across Asia turn invisible profiles into inbound engines. The Connect to Commercialise framework changes how you show up online — and it compounds over time.'
+  },
+  fnd:{c:'kodee',b:'🤖 Kodee',
+    t:'Your business problem has a tool-shaped solution.',
+    s:'Kodee helps non-tech founders and business owners get a custom AI-coded tool built for their specific problem — fast, affordable, without hiring a developer or waiting months to see results.',
+    svcs:[
+      {l:'Done For You (DFY) Builds',d:'You bring the problem. Kodee builds the tool — a working web app, automation, or internal system — in as little as 10 days, under $5,000, with full ownership handed to you.'},
+      {l:'AI Coding Training',d:'Want to build and maintain your own tools? We teach you how to use AI to code so you can create, iterate, and own your stack without technical dependency.'},
+      {l:'MVP Strategy & Scoping',d:'Not sure where to start? We define the smallest build that answers your key business question — so you validate before you over-invest.'},
+    ],
+    cta:'Book a free strategy call',href:'https://www.kodee.co/',
+    n:'Most founders overbuild before they validate. Kodee exists because brilliant people were stuck waiting for developers or spending $30K on the wrong thing. Your specific problem has a faster path. Let\'s find it.'
+  },
+  brd:{c:'brand',b:'📡 Brand Partnerships',
+    t:'Reach HR leaders and B2B professionals who actually listen.',
+    s:'With 35,000+ LinkedIn followers, a LinkedIn Top Voice badge, and proven campaigns with LinkedIn, ASUS, and Remote — Sam brings credibility, reach, and genuine influence where it matters in the HR and business world.',
+    svcs:[
+      {l:'Sponsored Content & Campaigns',d:'LinkedIn posts, video reviews, and branded content written in Sam\'s authentic voice — designed to move professionals, not just collect impressions.'},
+      {l:'Keynote & Event Partnerships',d:'Sam speaks at HR conferences, leadership summits, and company town halls across APAC. Your brand can be the stage that makes it happen.'},
+      {l:'Long-Term Brand Ambassador',d:'Ongoing collaborations for brands wanting sustained credibility with HR leaders, L&D professionals, and entrepreneurs across Asia.'},
+    ],
+    cta:'Discuss a partnership with Sam',href:'https://www.linkedin.com/in/samneo/',
+    n:'I only partner with brands I genuinely believe in — because my audience trusts me to mean what I say. If your product serves HR leaders, entrepreneurs, or business builders, let\'s talk.'
+  }
+};
+
+const MAP={gaps:'org',leaders:'org',custom:'org',visible:'ent',convert:'ent',system:'ent',automate:'fnd',build:'fnd',learn:'fnd',campaign:'brd',speak:'brd',longterm:'brd'};
+
+function pick(step, val){
+  A[step]=val;
+  if(step===0){
+    hide('q0');prog(1);
+    const d=Q2[val];
+    document.getElementById('q1t').textContent=d.q;
+    document.getElementById('q1o').innerHTML=d.opts.map(o=>`<button class="opt" onclick="pick(1,'${o.v}')"><div class="oic">${o.i}</div><div class="ob"><div class="ot">${o.t}</div><div class="os">${o.s}</div></div><div class="oa">›</div></button>`).join('');
+    show('q1');
+  } else {
+    hide('q1');hide('hdr');hide('lgr');hide('pbr');
+    const r=RES[MAP[val]];
+    const rc=document.getElementById('rc');
+    rc.className='rcard '+r.c;
+    document.getElementById('rb').textContent=r.b;
+    document.getElementById('rt').textContent=r.t;
+    document.getElementById('rs').textContent=r.s;
+    document.getElementById('rv').innerHTML=r.svcs.map(s=>`<div class="svc"><div class="sdot"></div><div><div class="slbl">${s.l}</div><div class="sdesc">${s.d}</div></div></div>`).join('');
+    const ca=document.getElementById('rca');
+    ca.textContent=r.cta+' →';ca.href=r.href;
+    document.getElementById('rn').textContent=r.n;
+    show('rw');
+  }
+}
+
+function prog(s){
+  document.getElementById('d0').className='pdot '+(s>0?'done':'active');
+  document.getElementById('d1').className='pdot '+(s>1?'done':s===1?'active':'');
+}
+
+function show(id){document.getElementById(id).classList.remove('hidden')}
+function hide(id){document.getElementById(id).classList.add('hidden')}
+
+function restart(){
+  Object.keys(A).forEach(k=>delete A[k]);
+  hide('q1');hide('rw');
+  show('q0');show('hdr');show('lgr');show('pbr');
+  prog(0);
+}
+</script>
+</body>
+</html>
